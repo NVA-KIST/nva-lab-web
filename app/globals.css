@@ -1,0 +1,840 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+  --bg: #12162a;
+  --surface: #171c38;
+  --line: #262c4d;
+  --text: #e7e8f2;
+  --text-strong: #f2f2f8;
+  --muted: #a7acc9;
+  --label: #8f95bd;
+  --blue: #5b7fe0;
+  --blue-soft: #89aef0;
+  --red: #b3272a;
+  --red-soft: #ff6b6f;
+  --red-pale: #ff9a9d;
+  --gold: #f2a71b;
+  --gold-soft: #f2c05e;
+  --max: 1320px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+a {
+  color: #7fa2e8;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--red-soft);
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(var(--max), 100%);
+  margin: 0 auto;
+  padding-inline: 56px;
+}
+
+.accent-rule {
+  height: 2px;
+  background: linear-gradient(90deg, #1f2f6b, #b3272a, #f2a71b);
+}
+
+.logo-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+
+.logo-pill img {
+  display: block;
+  height: 20px;
+}
+
+.site-header {
+  background: var(--bg);
+  color: #fff;
+  position: relative;
+  z-index: 10;
+}
+
+.nav-row {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font: 500 13.5px "Pretendard", sans-serif;
+}
+
+.nav-link {
+  color: #dcdee8;
+}
+
+.nav-link.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+.members-menu {
+  position: relative;
+  padding-block: 28px;
+  margin-block: -28px;
+}
+
+.members-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 150px;
+  padding: 6px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 30;
+}
+
+.members-menu:hover .members-dropdown,
+.members-menu:focus-within .members-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.members-dropdown a {
+  display: block;
+  padding: 10px 18px;
+  color: #dfe1ee;
+  font: 500 13px "Pretendard", sans-serif;
+  white-space: nowrap;
+}
+
+.members-dropdown a.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+.page-hero {
+  padding: 64px 56px 56px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--label);
+  font: 600 11px "Pretendard", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-label {
+  color: var(--label);
+  font: 600 12px "Pretendard", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  margin: 14px 0 0;
+  color: #fff;
+  font: 500 42px "Newsreader", serif;
+}
+
+.footer {
+  padding: 52px 0;
+  background: var(--bg);
+  color: #fff;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-address {
+  margin-top: 14px;
+  color: #9ba0c2;
+  font: 400 13px "Pretendard", sans-serif;
+}
+
+.copyright {
+  color: #6f759a;
+  font: 400 12px "Pretendard", sans-serif;
+}
+
+.placeholder {
+  background: repeating-linear-gradient(45deg, #1c2142, #1c2142 10px, #242a4d 10px, #242a4d 20px);
+  color: #6f75a0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 11px ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid #3a4a8f;
+  color: var(--blue-soft);
+  padding: 4px 12px;
+  font: 600 11px "Pretendard", sans-serif;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font: 600 11px "Pretendard", sans-serif;
+}
+
+.badge.blue {
+  background: rgba(91, 127, 224, 0.16);
+  color: var(--blue-soft);
+}
+
+.badge.red {
+  background: rgba(179, 39, 42, 0.16);
+  color: var(--red-pale);
+}
+
+.badge.gold {
+  background: rgba(242, 167, 27, 0.16);
+  color: var(--gold-soft);
+}
+
+.badge.status {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-strong);
+}
+
+.empty-state {
+  border-top: 1px solid var(--line);
+  padding: 40px 0;
+  color: var(--label);
+  font: 400 14.5px/1.8 "Pretendard", sans-serif;
+  text-align: center;
+}
+
+.home-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  color: #fff;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-hero .site-header {
+  background: transparent;
+}
+
+.home-hero-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 56px 80px;
+}
+
+.hero-kicker {
+  margin-bottom: 20px;
+  color: var(--label);
+  font: 600 12px "Pretendard", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.home-hero-copy h1 {
+  margin: 0 0 22px;
+  color: #fff;
+  font: 500 60px/1.15 "Newsreader", serif;
+}
+
+.home-hero-copy p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: #b7bcd4;
+  font: 400 16px/1.75 "Pretendard", sans-serif;
+}
+
+.about-section p {
+  margin: 0;
+  color: #dfe1ee;
+  font: 400 19px/1.9 "Pretendard", sans-serif;
+  text-align: center;
+}
+
+.research-section {
+  padding-bottom: 110px;
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.research-card {
+  min-height: 158px;
+  padding: 32px 24px;
+  background: var(--surface);
+}
+
+.research-mark {
+  width: 24px;
+  height: 3px;
+  margin-bottom: 18px;
+}
+
+.research-mark.blue {
+  background: var(--blue);
+}
+
+.research-mark.red {
+  background: var(--red);
+}
+
+.research-mark.gold {
+  background: var(--gold);
+}
+
+.research-card h3 {
+  margin: 0 0 8px;
+  color: var(--text-strong);
+  font: 600 15px "Pretendard", sans-serif;
+}
+
+.research-card p {
+  margin: 0;
+  color: var(--muted);
+  font: 400 13.5px/1.65 "Pretendard", sans-serif;
+}
+
+.news-section {
+  padding-bottom: 120px;
+}
+
+.section-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.section-heading-row a {
+  color: var(--blue-soft);
+  font: 600 13px "Pretendard", sans-serif;
+}
+
+.news-list {
+  border-top: 1px solid var(--line);
+}
+
+.news-row {
+  display: flex;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.news-row:last-child {
+  border-bottom: 0;
+}
+
+.news-date {
+  width: 88px;
+  flex: none;
+  color: var(--red-soft);
+  font: 600 13px "Pretendard", sans-serif;
+}
+
+.news-title {
+  color: #dfe1ee;
+  font: 400 15px/1.6 "Pretendard", sans-serif;
+}
+
+.director-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 96px 56px 120px;
+}
+
+.director-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  margin-bottom: 24px;
+}
+
+.director-layout h2 {
+  margin: 0 0 4px;
+  color: var(--text-strong);
+  font: 600 24px "Pretendard", sans-serif;
+}
+
+.director-layout h2 span,
+.student-card h3 span {
+  margin-left: 8px;
+  color: var(--label);
+  font: 400 13px "Pretendard", sans-serif;
+}
+
+.director-role {
+  margin-bottom: 20px;
+  color: var(--red-soft);
+  font: 500 13.5px "Pretendard", sans-serif;
+}
+
+.director-contact {
+  color: var(--muted);
+  font: 400 13.5px/1.8 "Pretendard", sans-serif;
+}
+
+.director-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.bio-list,
+.selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.bio-row {
+  display: flex;
+  gap: 20px;
+}
+
+.bio-period {
+  width: 90px;
+  flex: none;
+  color: var(--muted);
+  font: 600 13.5px "Pretendard", sans-serif;
+}
+
+.bio-text {
+  color: #dfe1ee;
+  font: 400 14.5px/1.7 "Pretendard", sans-serif;
+}
+
+.bio-text span {
+  display: block;
+  color: var(--label);
+}
+
+.selected-list {
+  gap: 12px;
+  color: #dfe1ee;
+  font: 400 14.5px/1.7 "Pretendard", sans-serif;
+}
+
+.students-page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 96px 56px;
+}
+
+.student-section {
+  margin-bottom: 56px;
+}
+
+.student-section .section-label {
+  margin-bottom: 32px;
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.student-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.student-card h3 {
+  margin: 0 0 4px;
+  color: var(--text-strong);
+  font: 600 16px "Pretendard", sans-serif;
+}
+
+.student-degree,
+.student-email {
+  display: block;
+  font: 400 12.5px "Pretendard", sans-serif;
+}
+
+.student-degree {
+  margin-bottom: 6px;
+  color: var(--label);
+}
+
+.student-email {
+  margin-bottom: 10px;
+  color: #7fa2e8;
+}
+
+.student-tags,
+.project-tags,
+.publication-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.publications-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 96px 56px 120px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 52px;
+}
+
+.filter-chip {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 9px 18px;
+  font: 600 12px "Pretendard", sans-serif;
+}
+
+.filter-chip.active {
+  border-color: var(--blue);
+  background: rgba(91, 127, 224, 0.14);
+  color: var(--blue-soft);
+}
+
+.publication-year {
+  margin-bottom: 44px;
+}
+
+.publication-year .section-label,
+.project-year .section-label {
+  margin-bottom: 24px;
+}
+
+.publication-list {
+  border-top: 1px solid var(--line);
+}
+
+.publication-item {
+  display: flex;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.publication-figure {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  object-fit: cover;
+}
+
+.publication-badges {
+  margin-bottom: 10px;
+}
+
+.publication-item h3 {
+  margin: 0 0 8px;
+  color: var(--text-strong);
+  font: 600 17px/1.5 "Pretendard", sans-serif;
+}
+
+.publication-meta {
+  color: var(--muted);
+  font: 400 13.5px "Pretendard", sans-serif;
+}
+
+.projects-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 96px 56px 120px;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px;
+  align-items: center;
+  border: 1px solid var(--line);
+  padding: 36px;
+}
+
+.project-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.project-tags {
+  margin-bottom: 14px;
+}
+
+.project-card h3 {
+  margin: 0 0 8px;
+  color: var(--text-strong);
+  font: 600 22px "Pretendard", sans-serif;
+}
+
+.project-venue {
+  margin-bottom: 16px;
+  color: var(--red);
+  font: 600 12px "Pretendard", sans-serif;
+}
+
+.project-card ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: #b7bcd4;
+  font: 400 14px/1.8 "Pretendard", sans-serif;
+}
+
+.project-link {
+  color: var(--blue-soft);
+  font: 600 13px "Pretendard", sans-serif;
+}
+
+.contact-page {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 96px 56px 120px;
+}
+
+.contact-page .section-label {
+  margin-bottom: 24px;
+}
+
+.contact-page p {
+  margin: 0 0 32px;
+  color: #dfe1ee;
+  font: 400 16px/1.8 "Pretendard", sans-serif;
+}
+
+.contact-map {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.contact-page h3 {
+  margin: 0 0 6px;
+  color: var(--text-strong);
+  font: 600 20px "Pretendard", sans-serif;
+}
+
+.contact-muted {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font: 400 14px "Pretendard", sans-serif;
+}
+
+.contact-page a {
+  display: block;
+  color: var(--blue-soft);
+  font: 400 15px "Pretendard", sans-serif;
+}
+
+.contact-building {
+  margin-top: 10px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 900px) {
+  .container,
+  .page-hero {
+    padding-inline: 24px;
+  }
+
+  .nav-row {
+    height: auto;
+    min-height: 76px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding-block: 18px;
+  }
+
+  .nav-links {
+    width: 100%;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 2px;
+  }
+
+  .members-menu {
+    padding-block: 0;
+    margin-block: 0;
+  }
+
+  .home-hero-copy {
+    padding-inline: 24px;
+  }
+
+  .research-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .director-layout,
+  .project-card,
+  .contact-page {
+    grid-template-columns: 1fr;
+  }
+
+  .students-page,
+  .director-layout,
+  .publications-page,
+  .projects-page,
+  .contact-page {
+    padding-inline: 24px;
+  }
+
+  .student-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .container,
+  .page-hero {
+    padding-inline: 20px;
+  }
+
+  .page-hero {
+    padding-block: 48px;
+  }
+
+  .page-title {
+    font-size: 36px;
+  }
+
+  .home-hero-copy h1 {
+    font-size: 46px;
+  }
+
+  .hero-kicker {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  .about-section {
+    padding-inline: 20px !important;
+  }
+
+  .about-section p {
+    font-size: 17px;
+  }
+
+  .research-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bio-row,
+  .publication-item {
+    flex-direction: column;
+  }
+
+  .bio-period {
+    width: auto;
+  }
+
+  .publication-figure {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .section-heading-row,
+  .news-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .news-date {
+    width: auto;
+  }
+}
