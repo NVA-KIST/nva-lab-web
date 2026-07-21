@@ -65,7 +65,7 @@ img {
   align-items: center;
   gap: 10px;
   color: #fff;
-  font: 700 21.6px "Pretendard", sans-serif;
+  font: 700 19.4px "Pretendard", sans-serif;
   letter-spacing: 0;
   white-space: nowrap;
 }
@@ -101,12 +101,202 @@ img {
   min-width: 0;
 }
 
+.nav-menu-button {
+  display: none;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.nav-menu-button span,
+.nav-menu-button span::before,
+.nav-menu-button span::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-menu-button span {
+  position: relative;
+}
+
+.nav-menu-button span::before,
+.nav-menu-button span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-menu-button span::before {
+  top: -6px;
+}
+
+.nav-menu-button span::after {
+  top: 6px;
+}
+
+.nav-menu-button[aria-expanded="true"] span {
+  background: transparent;
+}
+
+.nav-menu-button[aria-expanded="true"] span::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.nav-menu-button[aria-expanded="true"] span::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
 .nav-links {
   display: flex;
   align-items: center;
   gap: 30px;
   min-width: 0;
-  font: 500 17.5px "Pretendard", sans-serif;
+  font: 500 15.8px "Pretendard", sans-serif;
+}
+
+.mobile-nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(1, 4, 9, 0.72);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.mobile-nav-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: min(300px, 84vw);
+  height: 100vh;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  transform: translateX(-100%);
+  pointer-events: none;
+  transition: transform 0.22s ease;
+  overflow-y: auto;
+}
+
+.mobile-nav-drawer.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.mobile-nav-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 92px 24px 32px;
+}
+
+.mobile-nav-drawer-inner > a.mobile-nav-item,
+.mobile-nav-section {
+  border-bottom: 1px solid rgba(38, 44, 77, 0.55);
+}
+
+.mobile-nav-item,
+.mobile-nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #dcdee8;
+  font: 500 15.8px/1.2 "Pretendard", sans-serif;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+a.mobile-nav-item {
+  text-decoration: none;
+}
+
+.mobile-nav-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.mobile-nav-item.active,
+.mobile-nav-toggle.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+.mobile-nav-chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.22s ease;
+}
+
+.mobile-nav-chevron.open {
+  transform: rotate(225deg);
+}
+
+.mobile-nav-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  min-height: 0;
+  transition: grid-template-rows 0.24s ease;
+}
+
+.mobile-nav-sub.open {
+  grid-template-rows: 1fr;
+}
+
+.mobile-nav-sub-inner {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 0;
+}
+
+.mobile-nav-sub.open .mobile-nav-sub-inner {
+  padding-bottom: 10px;
+}
+
+.mobile-nav-sublink {
+  display: block;
+  padding: 10px 0 10px 16px;
+  color: var(--muted);
+  font: 400 14px/1.5 "Pretendard", sans-serif;
+}
+
+.mobile-nav-sublink.active {
+  color: var(--blue-soft);
+  font-weight: 600;
 }
 
 .nav-link {
@@ -157,7 +347,7 @@ img {
   display: block;
   padding: 10px 18px;
   color: #dfe1ee;
-  font: 500 16.8px "Pretendard", sans-serif;
+  font: 500 15.1px "Pretendard", sans-serif;
   white-space: nowrap;
 }
 
@@ -174,14 +364,14 @@ img {
 
 .eyebrow {
   color: var(--label);
-  font: 600 14.2px "Pretendard", sans-serif;
+  font: 600 12.8px "Pretendard", sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .section-label {
   color: var(--label);
-  font: 600 15.6px "Pretendard", sans-serif;
+  font: 600 14px "Pretendard", sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -191,7 +381,7 @@ img {
   color: #fff;
   font-family: "Pretendard", sans-serif;
   font-weight: 700;
-  font-size: clamp(2.02rem, 7vw, 54.5px);
+  font-size: clamp(1.82rem, 7vw, 49.1px);
   line-height: 1.15;
   overflow-wrap: break-word;
 }
@@ -213,12 +403,12 @@ img {
 .footer-address {
   margin-top: 14px;
   color: #9ba0c2;
-  font: 400 16.8px "Pretendard", sans-serif;
+  font: 400 15.1px "Pretendard", sans-serif;
 }
 
 .copyright {
   color: #6f759a;
-  font: 400 15.6px "Pretendard", sans-serif;
+  font: 400 14px "Pretendard", sans-serif;
 }
 
 .placeholder {
@@ -227,7 +417,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 14.2px ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 12.8px ui-monospace, SFMono-Regular, Menlo, monospace;
   text-align: center;
 }
 
@@ -238,7 +428,7 @@ img {
   border: 1px solid #3a4a8f;
   color: var(--blue-soft);
   padding: 4px 12px;
-  font: 600 14.2px "Pretendard", sans-serif;
+  font: 600 12.8px "Pretendard", sans-serif;
 }
 
 .badge {
@@ -246,7 +436,7 @@ img {
   align-items: center;
   border-radius: 20px;
   padding: 3px 10px;
-  font: 600 14.2px "Pretendard", sans-serif;
+  font: 600 12.8px "Pretendard", sans-serif;
 }
 
 .badge.blue {
@@ -273,7 +463,7 @@ img {
   border-top: 1px solid var(--line);
   padding: 40px 0;
   color: var(--label);
-  font: 400 18.8px/1.8 "Pretendard", sans-serif;
+  font: 400 16.9px/1.8 "Pretendard", sans-serif;
   text-align: center;
 }
 
@@ -316,7 +506,7 @@ img {
   max-width: min(680px, 100%);
   margin-bottom: 20px;
   color: var(--label);
-  font: 600 clamp(11.7px, 3.2vw, 15.6px) "Pretendard", sans-serif;
+  font: 600 clamp(10.5px, 3.2vw, 14px) "Pretendard", sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -331,7 +521,7 @@ img {
   color: #fff;
   font-family: "Pretendard", sans-serif;
   font-weight: 700;
-  font-size: clamp(2.25rem, 10vw, 77.8px);
+  font-size: clamp(2.02rem, 10vw, 70px);
   line-height: 1.15;
   overflow-wrap: break-word;
 }
@@ -340,13 +530,13 @@ img {
   max-width: 580px;
   margin: 0 auto;
   color: #b7bcd4;
-  font: 400 20.7px/1.75 "Pretendard", sans-serif;
+  font: 400 18.6px/1.75 "Pretendard", sans-serif;
 }
 
 .about-section p {
   margin: 0;
   color: #dfe1ee;
-  font: 400 24.7px/1.9 "Pretendard", sans-serif;
+  font: 400 22.2px/1.9 "Pretendard", sans-serif;
   text-align: center;
 }
 
@@ -389,13 +579,13 @@ img {
 .research-card h3 {
   margin: 0 0 8px;
   color: var(--text-strong);
-  font: 600 19.4px "Pretendard", sans-serif;
+  font: 600 17.5px "Pretendard", sans-serif;
 }
 
 .research-card p {
   margin: 0;
   color: var(--muted);
-  font: 400 17.5px/1.65 "Pretendard", sans-serif;
+  font: 400 15.8px/1.65 "Pretendard", sans-serif;
 }
 
 .news-section {
@@ -412,7 +602,7 @@ img {
 
 .section-heading-row a {
   color: var(--blue-soft);
-  font: 600 16.8px "Pretendard", sans-serif;
+  font: 600 15.1px "Pretendard", sans-serif;
 }
 
 .news-list {
@@ -434,13 +624,13 @@ img {
   width: 88px;
   flex: none;
   color: var(--red-soft);
-  font: 600 16.8px "Pretendard", sans-serif;
+  font: 600 15.1px "Pretendard", sans-serif;
 }
 
 .news-title {
   min-width: 0;
   color: #dfe1ee;
-  font: 400 19.4px/1.6 "Pretendard", sans-serif;
+  font: 400 17.5px/1.6 "Pretendard", sans-serif;
   overflow-wrap: break-word;
 }
 
@@ -463,26 +653,26 @@ img {
 .director-layout h2 {
   margin: 0 0 4px;
   color: var(--text-strong);
-  font: 600 31.1px "Pretendard", sans-serif;
+  font: 600 28px "Pretendard", sans-serif;
 }
 
 .director-layout h2 span,
 .student-card h3 span {
   margin-left: 8px;
   color: var(--label);
-  font: 400 16.8px "Pretendard", sans-serif;
+  font: 400 15.1px "Pretendard", sans-serif;
   white-space: nowrap;
 }
 
 .director-role {
   margin-bottom: 20px;
   color: var(--red-soft);
-  font: 500 17.5px "Pretendard", sans-serif;
+  font: 500 15.8px "Pretendard", sans-serif;
 }
 
 .director-contact {
   color: var(--muted);
-  font: 400 17.5px/1.8 "Pretendard", sans-serif;
+  font: 400 15.8px/1.8 "Pretendard", sans-serif;
 }
 
 .director-bio {
@@ -509,12 +699,12 @@ img {
   width: 90px;
   flex: none;
   color: var(--muted);
-  font: 600 17.5px "Pretendard", sans-serif;
+  font: 600 15.8px "Pretendard", sans-serif;
 }
 
 .bio-text {
   color: #dfe1ee;
-  font: 400 18.8px/1.7 "Pretendard", sans-serif;
+  font: 400 16.9px/1.7 "Pretendard", sans-serif;
 }
 
 .bio-text span {
@@ -525,7 +715,7 @@ img {
 .selected-list {
   gap: 12px;
   color: #dfe1ee;
-  font: 400 18.8px/1.7 "Pretendard", sans-serif;
+  font: 400 16.9px/1.7 "Pretendard", sans-serif;
 }
 
 .students-page {
@@ -559,7 +749,7 @@ img {
   margin: 0;
   min-width: 0;
   color: var(--text-strong);
-  font: 600 20.7px "Pretendard", sans-serif;
+  font: 600 18.6px "Pretendard", sans-serif;
 }
 
 .student-card-head {
@@ -618,7 +808,7 @@ img {
 .student-detail-label {
   margin-bottom: 8px;
   color: var(--label);
-  font: 600 12.6px "Pretendard", sans-serif;
+  font: 600 11.3px "Pretendard", sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -636,7 +826,7 @@ img {
   position: relative;
   padding-left: 14px;
   color: #dfe1ee;
-  font: 400 14.4px/1.8 "Pretendard", sans-serif;
+  font: 400 13px/1.8 "Pretendard", sans-serif;
   overflow-wrap: break-word;
 }
 
@@ -649,7 +839,7 @@ img {
 
 .student-email {
   display: block;
-  font: 400 16.2px "Pretendard", sans-serif;
+  font: 400 14.6px "Pretendard", sans-serif;
   margin-bottom: 0;
   color: #7fa2e8;
   overflow-wrap: anywhere;
@@ -683,7 +873,7 @@ img {
   color: var(--muted);
   cursor: pointer;
   padding: 9px 18px;
-  font: 600 15.6px "Pretendard", sans-serif;
+  font: 600 14px "Pretendard", sans-serif;
 }
 
 .filter-chip.active {
@@ -753,13 +943,13 @@ img {
 .publication-item h3 {
   margin: 0 0 8px;
   color: var(--text-strong);
-  font: 600 22.1px/1.5 "Pretendard", sans-serif;
+  font: 600 19.9px/1.5 "Pretendard", sans-serif;
   overflow-wrap: break-word;
 }
 
 .publication-meta {
   color: var(--muted);
-  font: 400 17.5px "Pretendard", sans-serif;
+  font: 400 15.8px "Pretendard", sans-serif;
 }
 
 .publication-meta strong {
@@ -802,26 +992,26 @@ img {
 .project-card h3 {
   margin: 0 0 8px;
   color: var(--text-strong);
-  font: 600 28.5px "Pretendard", sans-serif;
+  font: 600 25.7px "Pretendard", sans-serif;
   overflow-wrap: break-word;
 }
 
 .project-venue {
   margin-bottom: 16px;
   color: var(--red);
-  font: 600 15.6px "Pretendard", sans-serif;
+  font: 600 14px "Pretendard", sans-serif;
 }
 
 .project-card ul {
   margin: 0 0 16px;
   padding-left: 20px;
   color: #b7bcd4;
-  font: 400 18.2px/1.8 "Pretendard", sans-serif;
+  font: 400 16.4px/1.8 "Pretendard", sans-serif;
 }
 
 .project-link {
   color: var(--blue-soft);
-  font: 600 16.8px "Pretendard", sans-serif;
+  font: 600 15.1px "Pretendard", sans-serif;
 }
 
 .contact-page {
@@ -840,7 +1030,7 @@ img {
 .contact-page p {
   margin: 0 0 32px;
   color: #dfe1ee;
-  font: 400 20.7px/1.8 "Pretendard", sans-serif;
+  font: 400 18.6px/1.8 "Pretendard", sans-serif;
 }
 
 .contact-map {
@@ -851,19 +1041,19 @@ img {
 .contact-page h3 {
   margin: 0 0 6px;
   color: var(--text-strong);
-  font: 600 25.9px "Pretendard", sans-serif;
+  font: 600 23.3px "Pretendard", sans-serif;
 }
 
 .contact-muted {
   margin-bottom: 20px;
   color: var(--muted);
-  font: 400 18.2px "Pretendard", sans-serif;
+  font: 400 16.4px "Pretendard", sans-serif;
 }
 
 .contact-page a {
   display: block;
   color: var(--blue-soft);
-  font: 400 19.4px "Pretendard", sans-serif;
+  font: 400 17.5px "Pretendard", sans-serif;
 }
 
 .contact-building {
@@ -931,7 +1121,7 @@ img {
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  font: 600 15.6px "Pretendard", sans-serif;
+  font: 600 14px "Pretendard", sans-serif;
 }
 
 .album-lightbox-close:hover {
@@ -953,13 +1143,13 @@ img {
 
 .album-lightbox-date {
   color: var(--red-soft);
-  font: 600 16.8px "Pretendard", sans-serif;
+  font: 600 15.1px "Pretendard", sans-serif;
 }
 
 .album-lightbox-caption {
   margin-top: 8px;
   color: #dfe1ee;
-  font: 400 18.8px/1.7 "Pretendard", sans-serif;
+  font: 400 16.9px/1.7 "Pretendard", sans-serif;
 }
 
 .blog-list {
@@ -980,13 +1170,13 @@ img {
 
 .blog-date {
   color: var(--red-soft);
-  font: 600 16.8px "Pretendard", sans-serif;
+  font: 600 15.1px "Pretendard", sans-serif;
 }
 
 .blog-title {
   margin: 0 0 10px;
   color: var(--text-strong);
-  font: 600 24.5px/1.45 "Pretendard", sans-serif;
+  font: 600 22.1px/1.45 "Pretendard", sans-serif;
 }
 
 .blog-title a {
@@ -1000,26 +1190,33 @@ img {
 .blog-body {
   margin: 0;
   color: var(--muted);
-  font: 400 18.8px/1.8 "Pretendard", sans-serif;
+  font: 400 16.9px/1.8 "Pretendard", sans-serif;
   overflow-wrap: break-word;
 }
 
 @media (max-width: 1100px) {
+  .nav-menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .nav-row {
-    height: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+    height: 76px;
     min-height: 76px;
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
-    padding-block: 18px;
+    padding-block: 0;
+  }
+
+  .wordmark {
+    justify-self: start;
   }
 
   .nav-links {
-    width: 100%;
-    overflow-x: auto;
-    gap: 20px;
-    padding-bottom: 2px;
-    -webkit-overflow-scrolling: touch;
+    display: none;
   }
 
   .members-menu,
@@ -1083,7 +1280,7 @@ img {
   }
 
   .about-section p {
-    font-size: 22.1px;
+    font-size: 19.9px;
   }
 
   .research-grid {
