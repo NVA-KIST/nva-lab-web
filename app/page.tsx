@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HeroCanvas } from "@/components/HeroCanvas";
@@ -22,7 +21,10 @@ export default async function HomePage() {
         <HeroCanvas />
         <Header active="home" />
         <div className="home-hero-copy">
-          <div className="hero-kicker">KIST - Intelligence & Interaction Research Center</div>
+          <div className="hero-kicker">
+            KIST - Intelligence & Interaction{" "}
+            <span className="hero-kicker-keep">Research Center</span>
+          </div>
           <h1>
             Neural Vision
             <br />
@@ -50,21 +52,28 @@ export default async function HomePage() {
         <div style={{ marginBottom: 36 }}>
           <div className="section-label">Research Areas</div>
         </div>
-        <div className="research-grid">
+        <div
+          className="research-grid"
+          style={
+            {
+              "--research-columns": Math.min(siteContent.researchAreas.length, 4),
+              "--research-tablet-columns": Math.min(siteContent.researchAreas.length, 2)
+            } as React.CSSProperties
+          }
+        >
           {siteContent.researchAreas.map(({ id, title, body, tone }) => (
             <article className="research-card" key={id}>
               <div className={`research-mark ${tone}`} />
               <h3>{title}</h3>
-              <p>{body}</p>
+              {body ? <p>{body}</p> : null}
             </article>
           ))}
         </div>
       </Reveal>
 
       <Reveal className="news-section container">
-        <div className="section-heading-row">
+        <div style={{ marginBottom: 36 }}>
           <div className="section-label">News</div>
-          <Link href="/publications">All publications</Link>
         </div>
         <div className="news-list">
           {news.slice(0, 5).map((item) => (

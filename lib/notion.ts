@@ -1,10 +1,14 @@
-import { mockMembers, mockNews, mockProjects, mockPublications, mockSiteContent } from "./mock-data";
-import type { Member, MemberCategory, NewsItem, Project, Publication, SiteContent } from "./types";
+import { mockAlbumPhotos, mockBlogPosts, mockMembers, mockNews, mockProjects, mockPublications, mockSiteContent } from "./mock-data";
+import type { AlbumPhoto, BlogPost, Member, MemberCategory, NewsItem, Project, Publication, RichTextSegment, SiteContent } from "./types";
 
 export const revalidate = 300;
 
 type NotionRichText = {
   plain_text?: string;
+  annotations?: {
+    bold?: boolean;
+    italic?: boolean;
+  };
 };
 
 type NotionFile = {
@@ -83,11 +87,32 @@ async function queryDatabase(databaseId: string): Promise<NotionPage[]> {
     cursor = data.next_cursor ?? undefined;
   } while (cursor);
 
-  return pages;
+  return pages.reverse();
 }
 
 function text(prop?: NotionProperty) {
-  return (prop?.rich_text ?? []).map((item) => item.plain_text ?? "").join("").trim();
+  return richTextPlain(prop);
+}
+
+function richTextItems(prop?: NotionProperty) {
+  return prop?.rich_text ?? prop?.title ?? [];
+}
+
+function richTextPlain(prop?: NotionProperty) {
+  return richTextItems(prop)
+    .map((item) => item.plain_text ?? "")
+    .join("")
+    .trim();
+}
+
+function richTextSegments(prop?: NotionProperty): RichTextSegment[] {
+  return richTextItems(prop)
+    .map((item) => ({
+      text: item.plain_text ?? "",
+      bold: item.annotations?.bold,
+      italic: item.annotations?.italic
+    }))
+    .filter((segment) => segment.text.length > 0);
 }
 
 function title(prop?: NotionProperty) {
@@ -174,10 +199,13 @@ function pageToMember(page: NotionPage): Member {
 
 function pageToPublication(page: NotionPage): Publication {
   const p = page.properties;
+  const authorsRich = richTextSegments(p.Authors);
+
   return {
     id: page.id,
     title: title(p.Title) || "Untitled publication",
-    authors: text(p.Authors),
+    authors: richTextPlain(p.Authors),
+    authorsRich: authorsRich.length ? authorsRich : undefined,
     venue: text(p.Venue),
     year: number(p.Year) ?? new Date().getFullYear(),
     type: (select(p.Type) as Publication["type"]) ?? "Conference",
@@ -214,6 +242,34 @@ function pageToNews(page: NotionPage): NewsItem {
   };
 }
 
+function pageToAlbumPhoto(page: NotionPage): AlbumPhoto | null {
+  const p = page.properties;
+  const photoUrl = fileUrl(p.Photo);
+  if (!photoUrl) return null;
+
+  return {
+    id: page.id,
+    photoUrl,
+    date: date(p.Date) ?? new Date().toISOString(),
+    caption: text(p.Caption) || title(p.Caption) || ""
+  };
+}
+
+function pageToBlogPost(page: NotionPage): BlogPost {
+  const p = page.properties;
+  return {
+    id: page.id,
+    title: title(p.Title) || "Untitled post",
+    date: date(p.Date) ?? new Date().toISOString(),
+    body: text(p.Body),
+    link: url(p.Link)
+  };
+}
+
+function sortByDateDesc<T extends { date: string }>(items: T[]) {
+  return [...items].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
 function pageKey(page: NotionPage) {
   const p = page.properties;
   return (title(p.Key) || text(p.Key)).trim().toLowerCase();
@@ -239,7 +295,7 @@ function parseResearchAreas(body: string): SiteContent["researchAreas"] {
       return {
         id: `research-area-${index + 1}`,
         title,
-        body: description || title,
+        body: description,
         tone: tones[index % tones.length],
         order: index + 1
       };
@@ -312,6 +368,22 @@ export async function getNews(): Promise<NewsItem[]> {
 
   const pages = await queryDatabase(id);
   return pages.map(pageToNews);
+}
+
+export async function getAlbumPhotos(): Promise<AlbumPhoto[]> {
+  const id = getDatabaseId("NOTION_ALBUM_DATABASE_ID");
+  if (!id || !token) return mockAlbumPhotos;
+
+  const pages = await queryDatabase(id);
+  return sortByDateDesc(pages.map(pageToAlbumPhoto).filter((photo): photo is AlbumPhoto => photo !== null));
+}
+
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  const id = getDatabaseId("NOTION_BLOGS_DATABASE_ID");
+  if (!id || !token) return mockBlogPosts;
+
+  const pages = await queryDatabase(id);
+  return sortByDateDesc(pages.map(pageToBlogPost));
 }
 
 export async function getSiteContent(): Promise<SiteContent> {

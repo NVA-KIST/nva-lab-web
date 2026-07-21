@@ -23,10 +23,17 @@ export type Member = {
   bioSections?: BioSection[];
 };
 
+export type RichTextSegment = {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+};
+
 export type Publication = {
   id: string;
   title: string;
   authors: string;
+  authorsRich?: RichTextSegment[];
   venue: string;
   year: number;
   type: "Journal" | "Conference" | "Patent";
@@ -50,6 +57,21 @@ export type NewsItem = {
   id: string;
   date: string;
   headline: string;
+  link?: string;
+};
+
+export type AlbumPhoto = {
+  id: string;
+  photoUrl: string;
+  date: string;
+  caption: string;
+};
+
+export type BlogPost = {
+  id: string;
+  title: string;
+  date: string;
+  body: string;
   link?: string;
 };
 

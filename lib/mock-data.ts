@@ -1,4 +1,4 @@
-import type { Member, NewsItem, Project, Publication, SiteContent } from "./types";
+import type { AlbumPhoto, BlogPost, Member, NewsItem, Project, Publication, SiteContent } from "./types";
 
 export const mockMembers: Member[] = [
   {
@@ -200,6 +200,48 @@ export const mockNews: NewsItem[] = [
     id: "news-2025-09",
     date: "2025-09-01",
     headline: "New students joined Neural Vision Algorithm Lab"
+  }
+];
+
+export const mockAlbumPhotos: AlbumPhoto[] = [
+  {
+    id: "album-2026-03",
+    photoUrl: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80",
+    date: "2026-03-15",
+    caption: "Spring lab meeting and project updates."
+  },
+  {
+    id: "album-2026-01",
+    photoUrl: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80",
+    date: "2026-01-20",
+    caption: "Team workshop on 3D vision pipelines."
+  },
+  {
+    id: "album-2025-11",
+    photoUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+    date: "2025-11-08",
+    caption: "2025 Korea Science and Technology Festival demo day."
+  },
+  {
+    id: "album-2025-09",
+    photoUrl: "https://images.unsplash.com/photo-1517245386807-bb43d82ceedd?auto=format&fit=crop&w=900&q=80",
+    date: "2025-09-01",
+    caption: "Welcome dinner for new lab members."
+  }
+];
+
+export const mockBlogPosts: BlogPost[] = [
+  {
+    id: "blog-2026-07",
+    date: "2026-07-01",
+    title: "Paper update: Robust 3D Human Pose Estimation",
+    body: "Our latest work on robust 3D human pose estimation has been submitted. We share the motivation, method overview, and next steps for real-world deployment."
+  },
+  {
+    id: "blog-2025-11",
+    date: "2025-11-01",
+    title: "Festival demo recap: tomato-robot project",
+    body: "We showcased the tomato-robot system at the 2025 Korea Science and Technology Festival and received great feedback on real-time perception and control."
   }
 ];
 
