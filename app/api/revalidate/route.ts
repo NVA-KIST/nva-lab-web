@@ -1,7 +1,8 @@
+import { REVALIDATE_PATHS } from "@/lib/revalidate-paths";
 import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
-const paths = ["/", "/director", "/students", "/publications", "/projects", "/contact"];
+const paths = [...REVALIDATE_PATHS];
 
 function revalidate(request: NextRequest) {
   const secret = request.nextUrl.searchParams.get("secret");

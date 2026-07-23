@@ -1344,3 +1344,127 @@ a.mobile-nav-item {
     width: auto;
   }
 }
+
+.lab-admin-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.lab-admin-container {
+  width: min(480px, 100%);
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.lab-admin-container h1 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  color: var(--text-strong);
+}
+
+.lab-admin-section {
+  margin-bottom: 28px;
+}
+
+.lab-admin-section h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--text-strong);
+}
+
+.lab-admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lab-admin-label {
+  font-size: 0.9rem;
+  color: var(--label);
+}
+
+.lab-admin-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.lab-admin-input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.lab-admin-button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.lab-admin-button:hover:not(:disabled) {
+  background: var(--blue-soft);
+}
+
+.lab-admin-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lab-admin-button-secondary {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.lab-admin-button-secondary:hover:not(:disabled) {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.lab-admin-error {
+  margin: 0;
+  color: var(--red-soft);
+  font-size: 0.9rem;
+}
+
+.lab-admin-status {
+  margin: 12px 0 0;
+  color: var(--gold-soft);
+  font-size: 0.9rem;
+}
+
+.lab-admin-muted {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lab-admin-link-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-admin-link-list a {
+  display: inline-block;
+  padding: 8px 0;
+}
+
