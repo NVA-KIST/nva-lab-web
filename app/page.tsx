@@ -26,9 +26,10 @@ export default async function HomePage() {
             <span className="hero-kicker-keep">Research Center</span>
           </div>
           <h1>
-            Neural Vision
+            <span className="hero-accent hero-accent-n">N</span>eural{" "}
+            <span className="hero-accent hero-accent-v">V</span>ision
             <br />
-            Algorithm Lab
+            <span className="hero-accent hero-accent-a">A</span>lgorithm Lab
           </h1>
           <p>
             Computer vision and artificial intelligence research, from 3D perception to vision-language reasoning -
