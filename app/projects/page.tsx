@@ -2,7 +2,6 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { getProjects } from "@/lib/notion";
 
-export const revalidate = 300;
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

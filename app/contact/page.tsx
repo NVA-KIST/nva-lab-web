@@ -2,7 +2,6 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { getSiteContent } from "@/lib/notion";
 
-export const revalidate = 300;
 
 export default async function ContactPage() {
   const { contact } = await getSiteContent();

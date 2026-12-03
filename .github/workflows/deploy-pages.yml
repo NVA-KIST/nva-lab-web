@@ -1,0 +1,74 @@
+name: Deploy to GitHub Pages
+
+# The site is a static export: every run pulls the latest content from Notion,
+# rebuilds the HTML and publishes it. Notion edits show up after the next run.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *" # every hour (UTC)
+  workflow_dispatch: # "Run workflow" button in the Actions tab = apply Notion changes now
+  repository_dispatch:
+    types: [notion-updated] # optional webhook trigger
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check Notion secret
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "::error::NOTION_TOKEN secret is not set; refusing to deploy mock data."
+            exit 1
+          fi
+
+      - name: Build static site
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_MEMBERS_DATABASE_ID: ${{ secrets.NOTION_MEMBERS_DATABASE_ID }}
+          NOTION_PUBLICATIONS_DATABASE_ID: ${{ secrets.NOTION_PUBLICATIONS_DATABASE_ID }}
+          NOTION_PROJECTS_DATABASE_ID: ${{ secrets.NOTION_PROJECTS_DATABASE_ID }}
+          NOTION_NEWS_DATABASE_ID: ${{ secrets.NOTION_NEWS_DATABASE_ID }}
+          NOTION_ALBUM_DATABASE_ID: ${{ secrets.NOTION_ALBUM_DATABASE_ID }}
+          NOTION_BLOGS_DATABASE_ID: ${{ secrets.NOTION_BLOGS_DATABASE_ID }}
+          NOTION_SITE_CONTENT_DATABASE_ID: ${{ secrets.NOTION_SITE_CONTENT_DATABASE_ID }}
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

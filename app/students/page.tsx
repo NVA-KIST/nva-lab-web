@@ -4,7 +4,6 @@ import { StudentCard } from "@/components/StudentCard";
 import { getMembers } from "@/lib/notion";
 import type { MemberCategory } from "@/lib/types";
 
-export const revalidate = 300;
 
 const groups: { key: MemberCategory; label: string }[] = [
   { key: "MS-PhD", label: "M.S.-Ph.D. Combined" },

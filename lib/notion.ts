@@ -1,7 +1,6 @@
 import { mockAlbumPhotos, mockBlogPosts, mockMembers, mockNews, mockProjects, mockPublications, mockSiteContent } from "./mock-data";
+import { localizeNotionFile } from "./notion-files";
 import type { AlbumPhoto, BlogPost, Member, MemberCategory, NewsItem, Project, Publication, RichTextSegment, SiteContent } from "./types";
-
-export const revalidate = 300;
 
 type NotionRichText = {
   plain_text?: string;
@@ -73,8 +72,7 @@ async function queryDatabase(databaseId: string): Promise<NotionPage[]> {
       body: JSON.stringify({
         page_size: 100,
         start_cursor: cursor
-      }),
-      next: { revalidate }
+      })
     });
 
     if (!response.ok) {
@@ -343,7 +341,9 @@ export async function getMembers(): Promise<Member[]> {
   if (!id || !token) return mockMembers;
 
   const pages = await queryDatabase(id);
-  return pages.map(pageToMember);
+  return Promise.all(
+    pages.map(pageToMember).map(async (member) => ({ ...member, photoUrl: await localizeNotionFile(member.photoUrl, `${member.id}-photo`) }))
+  );
 }
 
 export async function getPublications(): Promise<Publication[]> {
@@ -351,7 +351,11 @@ export async function getPublications(): Promise<Publication[]> {
   if (!id || !token) return mockPublications;
 
   const pages = await queryDatabase(id);
-  return pages.map(pageToPublication);
+  return Promise.all(
+    pages
+      .map(pageToPublication)
+      .map(async (publication) => ({ ...publication, figureUrl: await localizeNotionFile(publication.figureUrl, `${publication.id}-figure`) }))
+  );
 }
 
 export async function getProjects(): Promise<Project[]> {
@@ -359,7 +363,9 @@ export async function getProjects(): Promise<Project[]> {
   if (!id || !token) return mockProjects;
 
   const pages = await queryDatabase(id);
-  return pages.map(pageToProject);
+  return Promise.all(
+    pages.map(pageToProject).map(async (project) => ({ ...project, photoUrl: await localizeNotionFile(project.photoUrl, `${project.id}-photo`) }))
+  );
 }
 
 export async function getNews(): Promise<NewsItem[]> {
@@ -375,7 +381,11 @@ export async function getAlbumPhotos(): Promise<AlbumPhoto[]> {
   if (!id || !token) return mockAlbumPhotos;
 
   const pages = await queryDatabase(id);
-  return sortByDateDesc(pages.map(pageToAlbumPhoto).filter((photo): photo is AlbumPhoto => photo !== null));
+  const photos = pages.map(pageToAlbumPhoto).filter((photo): photo is AlbumPhoto => photo !== null);
+  const localized = await Promise.all(
+    photos.map(async (photo) => ({ ...photo, photoUrl: (await localizeNotionFile(photo.photoUrl, `${photo.id}-photo`)) ?? photo.photoUrl }))
+  );
+  return sortByDateDesc(localized);
 }
 
 export async function getBlogPosts(): Promise<BlogPost[]> {

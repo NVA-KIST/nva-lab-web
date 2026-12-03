@@ -2,7 +2,6 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { getMembers } from "@/lib/notion";
 
-export const revalidate = 300;
 
 export default async function DirectorPage() {
   const members = await getMembers();

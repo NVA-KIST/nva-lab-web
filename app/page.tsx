@@ -4,7 +4,6 @@ import { HeroCanvas } from "@/components/HeroCanvas";
 import { Reveal } from "@/components/Reveal";
 import { getNews, getSiteContent } from "@/lib/notion";
 
-export const revalidate = 300;
 
 function formatNewsDate(date: string) {
   const value = new Date(date);

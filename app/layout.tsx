@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { withBasePath } from "@/lib/base-path";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Neural Vision Algorithm Lab",
   description: "Neural Vision Algorithm Lab at KIST",
   icons: {
-    icon: [{ url: "/assets/nva-logo.png", type: "image/png" }],
-    apple: [{ url: "/assets/nva-logo.png", type: "image/png" }]
+    icon: [{ url: withBasePath("/assets/nva-logo.png"), type: "image/png" }],
+    apple: [{ url: withBasePath("/assets/nva-logo.png"), type: "image/png" }]
   }
 };
 

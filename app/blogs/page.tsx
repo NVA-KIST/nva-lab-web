@@ -2,7 +2,6 @@ import { Footer } from "@/components/Footer";
 import { PageHeader } from "@/components/PageHeader";
 import { getBlogPosts } from "@/lib/notion";
 
-export const revalidate = 300;
 
 function formatBlogDate(date: string) {
   const value = new Date(date);

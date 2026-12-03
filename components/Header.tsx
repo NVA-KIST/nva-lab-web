@@ -1,5 +1,6 @@
 "use client";
 
+import { withBasePath } from "@/lib/base-path";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
@@ -92,7 +93,7 @@ export function Header({ active }: HeaderProps) {
         </button>
 
         <Link href="/" aria-label="NVA Lab home" className="wordmark" onClick={closeMenu}>
-          <img src="/assets/nva-logo.png" alt="" aria-hidden="true" />
+          <img src={withBasePath("/assets/nva-logo.png")} alt="" aria-hidden="true" />
           NVA Lab
         </Link>
 
