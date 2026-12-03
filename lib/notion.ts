@@ -373,7 +373,7 @@ export async function getNews(): Promise<NewsItem[]> {
   if (!id || !token) return mockNews;
 
   const pages = await queryDatabase(id);
-  return pages.map(pageToNews);
+  return sortByDateDesc(pages.map(pageToNews));
 }
 
 export async function getAlbumPhotos(): Promise<AlbumPhoto[]> {
