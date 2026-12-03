@@ -1,3 +1,4 @@
+import { defaultFaq } from "./faq";
 import type { AlbumPhoto, BlogPost, Member, NewsItem, Project, Publication, SiteContent } from "./types";
 
 export const mockMembers: Member[] = [
@@ -285,5 +286,6 @@ export const mockSiteContent: SiteContent = {
     directorName: "Kang-Hyun Ryu",
     directorRole: "Lab Director",
     directorEmail: "khryu@kist.re.kr"
-  }
+  },
+  faq: defaultFaq
 };

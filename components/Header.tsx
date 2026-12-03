@@ -134,7 +134,7 @@ export function Header({ active }: HeaderProps) {
             </div>
           </div>
           <Link className={`nav-link ${active === "contact" ? "active" : ""}`} href="/contact">
-            Contact
+            FAQ &amp; Contact
           </Link>
         </nav>
       </div>
@@ -188,7 +188,7 @@ export function Header({ active }: HeaderProps) {
           </MobileNavAccordion>
 
           <Link className={`mobile-nav-item ${active === "contact" ? "active" : ""}`} href="/contact" onClick={closeMenu}>
-            Contact
+            FAQ &amp; Contact
           </Link>
         </div>
       </nav>

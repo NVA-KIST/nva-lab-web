@@ -1,4 +1,5 @@
 import { mockAlbumPhotos, mockBlogPosts, mockMembers, mockNews, mockProjects, mockPublications, mockSiteContent } from "./mock-data";
+import { defaultFaq, parseFaq } from "./faq";
 import { localizeNotionFile } from "./notion-files";
 import type { AlbumPhoto, BlogPost, Member, MemberCategory, NewsItem, Project, Publication, RichTextSegment, SiteContent } from "./types";
 
@@ -209,6 +210,7 @@ function pageToPublication(page: NotionPage): Publication {
     type: (select(p.Type) as Publication["type"]) ?? "Conference",
     scope: (select(p.Scope) as Publication["scope"]) ?? "Domestic",
     status: select(p.Status),
+    index: text(p.Index) || select(p.Index) || undefined,
     figureUrl: fileUrl(p.Figure)
   };
 }
@@ -304,6 +306,7 @@ function pageToSiteContent(pages: NotionPage[]): SiteContent {
   const byKey = new Map(pages.map((page) => [pageKey(page), page.properties]));
   const about = byKey.get("about");
   const contact = byKey.get("contact");
+  const faqFromNotion = parseFaq(text(byKey.get("faq")?.Body));
   const researchAreaBody = text(byKey.get("research-area")?.Body);
   const researchAreasFromBody = parseResearchAreas(researchAreaBody);
   const researchAreasFromRows = pages
@@ -332,7 +335,8 @@ function pageToSiteContent(pages: NotionPage[]): SiteContent {
       directorName: text(contact?.["Director Name"]) || mockSiteContent.contact.directorName,
       directorRole: text(contact?.["Director Role"]) || mockSiteContent.contact.directorRole,
       directorEmail: textOrEmail(contact?.["Director Email"]) || mockSiteContent.contact.directorEmail
-    }
+    },
+    faq: faqFromNotion.length ? faqFromNotion : defaultFaq
   };
 }
 

@@ -4,11 +4,24 @@ import { getSiteContent } from "@/lib/notion";
 
 
 export default async function ContactPage() {
-  const { contact } = await getSiteContent();
+  const { contact, faq } = await getSiteContent();
 
   return (
     <>
-      <PageHeader active="contact" title="Contact" />
+      <PageHeader active="contact" title="FAQ & Contact" />
+      {faq.length > 0 ? (
+        <section className="faq-page">
+          <div className="section-label">FAQ</div>
+          {faq.map((section) => (
+            <article className="faq-item" key={section.title}>
+              <h3>{section.title}</h3>
+              {section.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </article>
+          ))}
+        </section>
+      ) : null}
       <main className="contact-page">
         <section>
           <div className="section-label">Address</div>

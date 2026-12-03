@@ -51,7 +51,7 @@ export function PublicationsBrowser({ publications }: { publications: Publicatio
       const publicationScope = publication.scope.toLowerCase();
       return (!activeType || publicationType === activeType) && (!activeScope || publicationScope === activeScope);
     };
-    const years = [...new Set(publications.map((publication) => publication.year))];
+    const years = [...new Set(publications.map((publication) => publication.year))].sort((a, b) => b - a);
     return years
       .map((year) => ({ year, items: publications.filter((publication) => publication.year === year && matches(publication)) }))
       .filter((group) => group.items.length > 0);
@@ -117,6 +117,7 @@ export function PublicationsBrowser({ publications }: { publications: Publicatio
                       <span className={`badge ${typeClass(publication.type)}`}>{publication.type}</span>
                       <span className="badge red">{publication.scope}</span>
                       {publication.status ? <span className="badge status">{publication.status}</span> : null}
+                      {publication.index ? <span className="badge gold">{publication.index}</span> : null}
                     </div>
                     <h3>{publication.title}</h3>
                     <div className="publication-meta">

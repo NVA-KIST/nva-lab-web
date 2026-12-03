@@ -1035,6 +1035,34 @@ a.mobile-nav-item {
   font: 600 15.1px "Pretendard", sans-serif;
 }
 
+.faq-page {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 96px 56px 0;
+}
+
+.faq-page .section-label {
+  margin-bottom: 24px;
+}
+
+.faq-item {
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faq-item h3 {
+  margin: 0 0 16px;
+  color: var(--text-strong);
+  font: 600 23.3px "Pretendard", sans-serif;
+}
+
+.faq-item p {
+  margin: 0 0 14px;
+  color: #dfe1ee;
+  font: 400 17px/1.85 "Pretendard", sans-serif;
+  word-break: keep-all;
+}
+
 .contact-page {
   max-width: 1020px;
   margin: 0 auto;
@@ -1272,6 +1300,7 @@ a.mobile-nav-item {
   .publications-page,
   .projects-page,
   .contact-page,
+  .faq-page,
   .album-page,
   .blogs-page {
     padding-inline: 24px;

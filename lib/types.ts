@@ -39,6 +39,7 @@ export type Publication = {
   type: "Journal" | "Conference" | "Patent";
   scope: "International" | "Domestic";
   status?: string;
+  index?: string;
   figureUrl?: string;
 };
 
@@ -75,6 +76,11 @@ export type BlogPost = {
   link?: string;
 };
 
+export type FaqSection = {
+  title: string;
+  paragraphs: string[];
+};
+
 export type SiteContent = {
   about: {
     body: string;
@@ -92,4 +98,5 @@ export type SiteContent = {
     directorRole: string;
     directorEmail: string;
   };
+  faq: FaqSection[];
 };

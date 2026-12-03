@@ -5,7 +5,7 @@ import { getProjects } from "@/lib/notion";
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
-  const years = [...new Set(projects.map((project) => project.year))];
+  const years = [...new Set(projects.map((project) => project.year))].sort((a, b) => b - a);
 
   return (
     <>
